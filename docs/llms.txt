@@ -1,0 +1,24 @@
+# Payload Block Experiments
+
+> Install the open-source A/B testing plugin for Payload CMS. Test reusable blocks and full pages in Next.js and track conversions with PostgreSQL or MongoDB.
+
+Current guide version 0.3.0. Install with npm install payload-block-experiments. Run npx payload-block-experiments init and npx payload-block-experiments doctor. Review consent, permissions and database changes before deployment.
+
+## Guides and tools
+
+- [Payload Block Experiments](https://ramsomewhere.github.io/payload-block-experiments-site/): Install the open-source A/B testing plugin for Payload CMS. Test reusable blocks and full pages in Next.js and track conversions with PostgreSQL or MongoDB.
+- [Guides](https://ramsomewhere.github.io/payload-block-experiments-site/guides/): Practical tutorials on using Payload Block Experiments with Next.js. Install the plugin, test a reusable block, compare pages and measure conversions.
+- [Install Payload Block Experiments](https://ramsomewhere.github.io/payload-block-experiments-site/install/): Add Payload Block Experiments to an existing Next.js app. Set up the official Website template, PostgreSQL or MongoDB, consent and your first A/B test.
+- [How to A/B test a block in Payload CMS](https://ramsomewhere.github.io/payload-block-experiments-site/guides/block-testing/): Split test one call to action across multiple Next.js pages. Preview variants, keep assignments consistent and release the winning block from Payload Admin.
+- [Full-page A/B testing in Next.js](https://ramsomewhere.github.io/payload-block-experiments-site/guides/page-testing/): Compare complete landing pages with Payload CMS. Register page runs, serve a consistent variant and schedule your traffic without releasing a winner automatically.
+- [Track clicks and confirmed conversions](https://ramsomewhere.github.io/payload-block-experiments-site/guides/conversions/): Measure link clicks and trusted server-side conversions for Payload experiments. Forward accepted events to GA4 or PostHog through a background worker.
+- [How to read an A/B test in Payload](https://ramsomewhere.github.io/payload-block-experiments-site/guides/statistics/): Understand assignment, exposure, conversion rates, lift and sample ratio mismatch. Learn when to use optional sequential statistics in Payload Block Experiments.
+- [Block test, page test or feature flag?](https://ramsomewhere.github.io/payload-block-experiments-site/guides/choosing-a-test/): Compare reusable block experiments, full-page tests and application feature flags in Next.js. Choose a setup based on editorial control, traffic and conversion goals.
+- [Product demo](https://ramsomewhere.github.io/payload-block-experiments-site/demo/): Watch an 84-second Payload CMS A/B testing walkthrough. Compare two booking links, reuse a block, examine demo traffic and release a winner across pages.
+- [Sample size calculator](https://ramsomewhere.github.io/payload-block-experiments-site/calculator/): Estimate visitors per variant and test duration with a two-sided sample size calculator. Set the baseline rate, minimum lift, traffic split, power and follow-up.
+
+## Source and distribution
+
+- [GitHub](https://github.com/ramsomewhere/payload-block-experiments)
+- [npm](https://www.npmjs.com/package/payload-block-experiments)
+- [Release notes](https://github.com/ramsomewhere/payload-block-experiments/releases/tag/v0.3.0)

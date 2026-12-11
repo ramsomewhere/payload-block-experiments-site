@@ -1,0 +1,60 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.900
+Payload Block Experiments
+A/B test the blocks you already use in Payload CMS.
+
+2
+00:00:05.900 --> 00:00:11.700
+Start with a booking button that already exists in Payload.
+
+3
+00:00:11.700 --> 00:00:16.500
+Write a new call to action for variant B.
+
+4
+00:00:16.500 --> 00:00:23.300
+Compare both versions on the actual site at desktop width.
+
+5
+00:00:23.300 --> 00:00:29.100
+Switch to a 390-pixel mobile viewport before going live.
+
+6
+00:00:29.100 --> 00:00:33.900
+Activate the experiment, then publish the page.
+
+7
+00:00:33.900 --> 00:00:40.700
+Link the same active experiment across both pages.
+
+8
+00:00:40.700 --> 00:00:47.500
+The same visitor keeps the same variant on the itinerary.
+
+9
+00:00:47.500 --> 00:00:52.300
+A real booking-link click records a conversion.
+
+10
+00:00:52.300 --> 00:00:59.100
+40 independent browser sessions generated these demo results.
+
+11
+00:00:59.100 --> 00:01:05.900
+Inspect absolute and relative lift, with 95% intervals.
+
+12
+00:01:05.900 --> 00:01:11.700
+Choose B for this demo. The editor makes the decision.
+
+13
+00:01:11.700 --> 00:01:17.500
+Convert the winner back to a regular block on this page.
+
+14
+00:01:17.500 --> 00:01:24.400
+Payload Block Experiments
+Test reusable blocks and full pages.
+Measure conversions and release a winner.
