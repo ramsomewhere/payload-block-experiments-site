@@ -166,7 +166,7 @@ video {
 .subactions a:hover,
 footer a:hover,
 .textlink:hover,
-.doc a:hover,
+.doc a:not(.solid):hover,
 .crumb a:hover {
   color: var(--deep);
 }
@@ -635,6 +635,7 @@ body:has(dialog[open]) {
 }
 video {
   width: 100%;
+  color: #fff;
   background: #151515;
 }
 @media (max-width: 1110px) {
