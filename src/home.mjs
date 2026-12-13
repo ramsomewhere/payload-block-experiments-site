@@ -102,12 +102,12 @@ export const home = {
 <section class="wrap feature section" id="how-it-works"><h2>One experiment, <br>every linked page<span class="stop">.</span></h2>
  <div class="feature-grid"><div class="steps">${features.map(([key, title, text, alt, path, link], i) => `<details ${i === 0 ? 'open' : ''} data-feature="${i}"><summary>${title}${icon('plus')}</summary><p>${text}</p><a class="textlink" href="@/${path}">${link}</a></details>`).join('')}</div>
  <div class="proof">${features.map(([key, title, text, alt], i) => `<figure ${i ? 'hidden' : ''}><a href="@/assets/${key}.webp" aria-label="Enlarge screenshot"><img src="@/assets/${key}.webp" width="${i === 3 ? 1160 : 1440}" height="${i === 3 ? 930 : 690}" alt="${alt}" loading="lazy"></a><figcaption>Payload Admin · ${i > 1 ? 'Demo data' : 'Example project'}</figcaption></figure>`).join('')}</div></div></section>
-<section class="start" id="install"><div class="wrap section duo"><div><h2>Install the plugin<span class="stop">.</span></h2><p>Start from the root of your Payload project. The installer previews file changes before you confirm.</p>
+<section class="start" id="install"><div class="wrap section duo"><div><h2>Install the plugin<span class="stop">.</span></h2><p>Start at the root of your Payload project. Follow the <a href="@/guides/ab-testing-tutorial/"><u>step-by-step tutorial</u></a> or try the <a href="@/examples/"><u>working examples</u></a>.</p>
  <a class="textlink" href="@/install/">Installation and database setup</a></div>
  <div class="managers"><div class="switch">${['npm', 'pnpm', 'yarn'].map((n, i) => `<button data-pm="${n}" aria-pressed="${i === 0}">${n}</button>`).join('')}</div>
  ${code(install + '\nnpx payload-block-experiments init\nnpx payload-block-experiments doctor')}
  <div class="versions"><a href="${release}">v${version}</a> · Node.js 22+ · Payload 3 · React 19</div></div></div></section>
-<section class="wrap section duo questions" id="faq"><div><h2>Common questions<span class="stop">.</span></h2><p>Payload Block Experiments is an open-source A/B testing plugin for Payload CMS and Next.js. <a href="@/guides/choosing-a-test/">Compare block tests, page tests and feature flags</a>.</p><a href="@/guides/" class="textlink">Browse all guides</a></div>
+<section class="wrap section duo questions" id="faq"><div><h2>Common questions<span class="stop">.</span></h2><p>Payload Block Experiments is an open-source A/B testing plugin for Payload CMS and Next.js. <a href="@/guides/choosing-a-test/"><u>Compare block tests, page tests and feature flags</u></a>.</p><a href="@/guides/" class="textlink">Browse all guides</a></div>
  <div class="steps">${faq.map(([q, a, url, l]) => `<details><summary>${q}${icon('plus')}</summary><p>${a}</p><a class="textlink" href="${url.startsWith('https:') ? url : '@/' + url}">${l}</a></details>`).join('')}</div></section>`,
   extra: {
     '@type': 'FAQPage',

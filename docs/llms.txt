@@ -2,21 +2,27 @@
 
 > Install the open-source A/B testing plugin for Payload CMS. Test reusable blocks and full pages in Next.js and track conversions with PostgreSQL or MongoDB.
 
-Current guide version 0.3.0. Install with npm install payload-block-experiments. Run npx payload-block-experiments init and npx payload-block-experiments doctor. Review consent, permissions and database changes before deployment.
+Current guide version 0.3.1. Install with npm install payload-block-experiments. Run npx payload-block-experiments init and npx payload-block-experiments doctor. Review consent, permissions and database changes before deployment.
 
 ## Guides and tools
 
 - [Payload Block Experiments](https://ramsomewhere.github.io/payload-block-experiments-site/): Install the open-source A/B testing plugin for Payload CMS. Test reusable blocks and full pages in Next.js and track conversions with PostgreSQL or MongoDB.
 - [Guides](https://ramsomewhere.github.io/payload-block-experiments-site/guides/): Practical tutorials on using Payload Block Experiments with Next.js. Install the plugin, test a reusable block, compare pages and measure conversions.
+- [How to implement A/B testing in Payload CMS and Next.js](https://ramsomewhere.github.io/payload-block-experiments-site/guides/ab-testing-tutorial/): Run your first Payload CMS A/B test in Next.js. Install the plugin, change a CTA, verify consent and conversions, then publish a winner across two pages.
 - [Install Payload Block Experiments](https://ramsomewhere.github.io/payload-block-experiments-site/install/): Add Payload Block Experiments to an existing Next.js app. Set up the official Website template, PostgreSQL or MongoDB, consent and your first A/B test.
+- [Payload CMS A/B testing examples](https://ramsomewhere.github.io/payload-block-experiments-site/examples/): Try seven content experiments in a local Next.js and Payload app. Test a hero, shared CTA, pricing layout, landing page, form or server-confirmed outcome.
 - [How to A/B test a block in Payload CMS](https://ramsomewhere.github.io/payload-block-experiments-site/guides/block-testing/): Split test one call to action across multiple Next.js pages. Preview variants, keep assignments consistent and release the winning block from Payload Admin.
 - [Full-page A/B testing in Next.js](https://ramsomewhere.github.io/payload-block-experiments-site/guides/page-testing/): Compare complete landing pages with Payload CMS. Register page runs, serve a consistent variant and schedule your traffic without releasing a winner automatically.
 - [A/B testing in the Next.js App Router](https://ramsomewhere.github.io/payload-block-experiments-site/guides/nextjs-app-router/): Render a Payload block variant in a React Server Component. Connect Next.js middleware or proxy, keep responses private and check assignment across routes.
 - [Self-hosting with PostgreSQL or MongoDB](https://ramsomewhere.github.io/payload-block-experiments-site/guides/self-hosted/): Run Payload CMS experiments without third-party analytics. Compare PostgreSQL migrations and MongoDB replica set requirements, then verify local tracking.
 - [How to track conversions in Payload CMS](https://ramsomewhere.github.io/payload-block-experiments-site/guides/conversions/): Track CTA clicks and server-confirmed bookings in Payload CMS. Choose a goal, record a business event and check conversion attribution for block and page tests.
+- [Conversion rate optimization with Payload CMS](https://ramsomewhere.github.io/payload-block-experiments-site/guides/conversion-optimization/): Design a Payload CMS experiment around a business outcome. Pick a goal, define attribution and interpret conflicting click and conversion rates in Next.js.
 - [Send events to GA4 and PostHog](https://ramsomewhere.github.io/payload-block-experiments-site/guides/analytics/): Forward experiment exposures and conversions from Payload CMS to GA4 or PostHog. Configure the server adapters, schedule delivery and diagnose missing events.
+- [A/B testing best practices for Payload CMS](https://ramsomewhere.github.io/payload-block-experiments-site/guides/ab-testing-best-practices/): Plan a Payload CMS experiment before launch. Estimate sample size and duration, rehearse assignment, check follow-up and decide when the evidence is inconclusive.
 - [How to read an A/B test in Payload](https://ramsomewhere.github.io/payload-block-experiments-site/guides/statistics/): Understand assignment, exposure, conversion rates, lift and sample ratio mismatch. Learn when to use optional sequential statistics in Payload Block Experiments.
 - [Block test, page test or feature flag?](https://ramsomewhere.github.io/payload-block-experiments-site/guides/choosing-a-test/): Compare reusable block experiments, full-page tests and application feature flags in Next.js. Choose a setup based on editorial control, traffic and conversion goals.
+- [A/B testing plugins for Payload CMS](https://ramsomewhere.github.io/payload-block-experiments-site/compare/): Compare how Payload Block Experiments, FocusReactive and Delmare handle content variants, traffic and measurement. Includes project sources and a trial plan.
+- [Troubleshoot Payload CMS A/B testing](https://ramsomewhere.github.io/payload-block-experiments-site/guides/troubleshooting/): Diagnose a changing variant, stale Next.js cache, missing exposures, duplicate conversions, MongoDB transaction errors and delayed GA4 or PostHog events.
 - [Product demo](https://ramsomewhere.github.io/payload-block-experiments-site/demo/): Watch an 84-second Payload CMS A/B testing walkthrough. Compare two booking links, reuse a block, examine demo traffic and release a winner across pages.
 - [Sample size calculator](https://ramsomewhere.github.io/payload-block-experiments-site/calculator/): Estimate visitors per variant and test duration with a two-sided sample size calculator. Set the baseline rate, minimum lift, traffic split, power and follow-up.
 
@@ -24,4 +30,4 @@ Current guide version 0.3.0. Install with npm install payload-block-experiments.
 
 - [GitHub](https://github.com/ramsomewhere/payload-block-experiments)
 - [npm](https://www.npmjs.com/package/payload-block-experiments)
-- [Release notes](https://github.com/ramsomewhere/payload-block-experiments/releases/tag/v0.3.0)
+- [Release notes](https://github.com/ramsomewhere/payload-block-experiments/releases/tag/v0.3.1)

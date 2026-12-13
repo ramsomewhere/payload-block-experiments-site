@@ -13,6 +13,14 @@ import {
 } from './layout.mjs'
 import { readFileSync } from 'node:fs'
 import { router, storage, analytics } from './integrations.mjs'
+import {
+  tutorial,
+  examples,
+  optimization,
+  comparison,
+  troubleshooting,
+  practice,
+} from './practice.mjs'
 const setup = {
   path: 'install/',
   label: 'Install Payload Block Experiments',
@@ -34,7 +42,7 @@ const setup = {
  <h2>Using a custom layout?</h2><p>Pass the collection slug and the full path to its blocks field. This example targets a named group called <code>content</code> inside <code>articles</code>.</p>
  ${code('npx payload-block-experiments init --manual --pages articles --layout content.sections')}
  <p>Connect your Server Component to <code>renderPayloadBlocks</code> and supply your existing renderer. Follow the <a href="@/guides/nextjs-app-router/">Next.js App Router example</a>. Review the <a href="${source}docs/integration.md#custom-layouts-and-renderers">custom layout example</a> for draft previews and request headers.</p>
- <h2>Verify before you launch</h2><ol>
+ <h2>Verify before you launch</h2><p>Try the <a href="@/guides/ab-testing-tutorial/">complete tutorial</a> in staging. If the numbers look wrong, <a href="@/guides/troubleshooting/">diagnose missing events</a> before activating more routes.</p><ol>
  <li>Review admin access in <code>experiments.ts</code>. Restrict mixed roles and tenant access before production.</li>
  <li>Connect your consent manager. By default, observations require a readable <code>ab-consent=yes</code> cookie on <code>/</code>. Dispatch <code>window.dispatchEvent(new Event('ab-consent-change'))</code> on opt-in. Clear the cookie on withdrawal. The separate visitor cookie can be set earlier, so review when the proxy may run.</li>
  <li>Restart Next.js and run <code>npx payload-block-experiments doctor</code>. This is a static check. Complete a <a href="@/guides/block-testing/">real block test</a> in staging and verify an exposure and conversion in the dashboard.</li></ol>
@@ -86,7 +94,7 @@ const goals = {
     'Track CTA clicks and server-confirmed bookings in Payload CMS. Choose a goal, record a business event and check conversion attribution for block and page tests.',
   intro:
     'A click answers “Did someone follow the link?” A confirmed conversion answers “Did the booking go through?” Choose the event that matches your decision before you start.',
-  content: `<h2>Measure a click</h2><p>Register the goal in your plugin options. On a custom site, give the actual button or link the same key. The Website installer already wires a goal called <code>link-click</code> to CMS links.</p>
+  content: `<p>Before wiring events, <a href="@/guides/conversion-optimization/">decide which outcome should drive your release</a>.</p><h2>Measure a click</h2><p>Register the goal in your plugin options. On a custom site, give the actual button or link the same key. The Website installer already wires a goal called <code>link-click</code> to CMS links.</p>
  ${code('<a href="/book" data-ab-goal="link-click">Book a tour</a>')}
  <p>Verify consent and a visible exposure before testing the click. A visitor can receive a variant and never scroll far enough to see the block.</p>
  <h2>Record a successful booking</h2><p>Register a goal with <code>source: 'business'</code> and the value <code>booking-confirmed</code>. In a trusted success handler, pass the original Payload request, plugin options and a stable event identity to the helper for your test type.</p>
@@ -105,7 +113,7 @@ const stats = {
   intro:
     'Start with the denominator. The basic report describes visitors who saw content. Advanced reporting follows consenting visitors from their first assignment, even if the block stays below the fold.',
   content: `<h2>Read the difference in rates</h2><p>Suppose 100 of 1,000 visitors converted on A and 120 of 1,000 converted on B. The rates are 10% and 12%. The change is 2 percentage points, or 20% relative lift. This example illustrates the calculation. It does not establish that B will perform better.</p>
- <h2>Plan before launching</h2><p>Use the <a href="@/calculator/">sample size calculator</a> to estimate the traffic needed for a meaningful difference. Define your goal, attribution window and decision rule before activating traffic. A fixed-horizon plan assumes a scheduled analysis. Checking an ordinary 95% interval repeatedly can increase false positives.</p>
+ <h2>Plan before launching</h2><p>Start with the <a href="@/guides/ab-testing-best-practices/">worked example for equal and uneven traffic splits</a>.</p><p>Use the <a href="@/calculator/">sample size calculator</a> to estimate the traffic needed for a meaningful difference. Define your goal, attribution window and decision rule before activating traffic. A fixed-horizon plan assumes a scheduled analysis. Checking an ordinary 95% interval repeatedly can increase false positives.</p>
  <h2>Enable the advanced report</h2><p>Set <code>advancedStatistics: true</code> on the block plugin and any page runs using it. Apply schema changes and use a fresh experiment. The Next.js block helper logs first assignments. A custom renderer or page run needs its own call to <code>collectAssignments</code>. Historical exposure counts alone cannot recover unseen assignments.</p>
  ${fig('statistics', 'Advanced report with a waiting message, assignment table, daily charts and sample planner', 'A new demo experiment. The first visitor is still in the seven-day conversion window.')}
  <h2>Check allocation and follow-up</h2><p>The sample ratio mismatch check (SRM) compares assignments with planned traffic. The panel waits for at least five expected assignments per allocated arm and flags a sequential p-value of 0.01 or less. Investigate consent timing, routing and duplicate identifiers before acting on a flagged test.</p>
@@ -123,22 +131,28 @@ const compare = {
   content: `<h2>Which A/B testing plugin fits my Payload CMS site?</h2>
  <p>Check how your team publishes changes. If one CTA appears on several pages, try changing it once, previewing both versions and releasing the result to every placement. If all your traffic goes to a single landing page, test a complete layout instead.</p>
  <p>For a self-hosted project, check <a href="@/guides/self-hosted/">database requirements</a> and where conversions are recorded. For a headless CMS with a separate frontend, plan who owns visitor assignment and how the frontend passes consent. The <a href="@/guides/nextjs-app-router/">Next.js example</a> shows the boundary between the CMS and React.</p>
- <h2>Compare the three approaches</h2><div class="table-wrap" role="region" aria-label="Comparison of testing approaches" tabindex="0"><table><thead><tr><th>Change</th><th>Best fit</th><th>Release path</th></tr></thead><tbody><tr><td>One CTA used across a site</td><td>Reusable block</td><td>Apply one winner to linked pages</td></tr><tr><td>A new landing page layout</td><td>Full-page run</td><td>Choose a published page</td></tr><tr><td>A different checkout algorithm</td><td>Application feature flag</td><td>Manage the rollout in application code or a flag service</td></tr></tbody></table></div>
+ <p>Choosing a package? <a href="@/compare/">Compare the documented workflows of three Payload CMS plugins</a>.</p><h2>Compare the three approaches</h2><div class="table-wrap" role="region" aria-label="Comparison of testing approaches" tabindex="0"><table><thead><tr><th>Change</th><th>Best fit</th><th>Release path</th></tr></thead><tbody><tr><td>One CTA used across a site</td><td>Reusable block</td><td>Apply one winner to linked pages</td></tr><tr><td>A new landing page layout</td><td>Full-page run</td><td>Choose a published page</td></tr><tr><td>A different checkout algorithm</td><td>Application feature flag</td><td>Manage the rollout in application code or a flag service</td></tr></tbody></table></div>
  <h2>When does a reusable block work best?</h2><p>Imagine promoting one course on the homepage and three article pages. You want one consistent headline for each visitor. A <a href="@/guides/block-testing/">shared experiment</a> keeps all four placements together. Separate tests would answer four separate questions and could show different headlines to the same person.</p>
  <h2>When should I test the whole page?</h2><p>Use a <a href="@/guides/page-testing/">page run</a> when the order of sections, hero and call to action all change. You learn which complete layout performs better. You cannot attribute the result to one headline in isolation.</p>
  <h2>When would I use another tool?</h2><p>For pricing logic, backend behavior or gradual infrastructure rollouts, use an application flag system. Payload Block Experiments focuses on content an editor can review and publish. If your team already has flag infrastructure, decide which system owns assignment before combining them.</p>
  <p>For content experiments, choose a <a href="@/guides/conversions/">conversion goal</a> and check <a href="@/calculator/">how much traffic you need</a> before splitting visitors.</p>`,
 }
 export const articles = [
+  tutorial,
   setup,
+  examples,
   blocks,
   pages,
   router,
   storage,
   goals,
+  optimization,
   analytics,
+  practice,
   stats,
   compare,
+  comparison,
+  troubleshooting,
 ]
 export const crumb = (label, sub = false) =>
   `<nav class="crumb" aria-label="Breadcrumb"><a href="@/">Home</a> / ${sub ? '<a href="@/guides/">Guides</a> / ' : ''}<span>${label}</span></nav>`
@@ -166,7 +180,7 @@ export function article(a) {
   return {
     ...a,
     article: true,
-    body: `<div class="wrap reading">${crumb(a.path === 'install/' ? 'Installation' : a.label, a.path !== 'install/')}<div class="article-grid"><article class="doc"><h1>${a.label}<span class="stop">${a.label.endsWith('?') ? '' : '.'}</span></h1><p class="lead">${a.intro}</p>${a.content}
+    body: `<div class="wrap reading">${crumb(a.path === 'install/' ? 'Installation' : a.label, a.path.startsWith('guides/'))}<div class="article-grid"><article class="doc"><h1>${a.label}<span class="stop">${a.label.endsWith('?') ? '' : '.'}</span></h1><p class="lead">${a.intro}</p>${a.content}
  <div class="article-end"><p>Payload Block Experiments <a href="${release}">v${version}</a> · <a href="${repo}/issues">Report an issue</a></p><a class="solid" href="${a === setup ? '@/guides/block-testing/' : '@/install/'}">${a === setup ? 'Run your first test' : 'Install the plugin'}</a></div></article><aside><strong>Guides</strong><nav aria-label="Other guides">${links.replace('href="@/' + a.path + '"', 'aria-current="page" href="@/' + a.path + '"')}</nav><a href="@/calculator/">Sample size calculator</a><a href="@/demo/">Watch the demo</a></aside></div></div>`,
   }
 }

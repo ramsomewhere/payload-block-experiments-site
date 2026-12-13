@@ -4,6 +4,10 @@
 
 [Payload Block Experiments](https://ramsomewhere.github.io/payload-block-experiments-site/) is a self-hosted A/B testing plugin for Payload CMS and Next.js. This repository contains its English documentation, interactive calculator and [captioned demo](https://ramsomewhere.github.io/payload-block-experiments-site/demo/).
 
+- [Run the full Payload CMS A/B testing tutorial](https://ramsomewhere.github.io/payload-block-experiments-site/guides/ab-testing-tutorial/)
+- [Try the examples](https://ramsomewhere.github.io/payload-block-experiments-site/examples/)
+- [Compare Payload CMS experimentation plugins](https://ramsomewhere.github.io/payload-block-experiments-site/compare/)
+- [Troubleshoot missing exposures and conversions](https://ramsomewhere.github.io/payload-block-experiments-site/guides/troubleshooting/)
 - [Render a variant in the Next.js App Router](https://ramsomewhere.github.io/payload-block-experiments-site/guides/nextjs-app-router/)
 - [Use PostgreSQL or a MongoDB replica set](https://ramsomewhere.github.io/payload-block-experiments-site/guides/self-hosted/)
 - [Send consented events to GA4 or PostHog](https://ramsomewhere.github.io/payload-block-experiments-site/guides/analytics/)

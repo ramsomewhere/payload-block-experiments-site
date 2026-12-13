@@ -36,10 +36,13 @@ return renderPayloadBlocks({
   render: (block, index) => renderExistingBlock(block, index),
 })`)}
  <p>Use the same collection and layout path as your plugin configuration. For a custom CTA, add the registered <a href="@/guides/conversions/">click goal</a> to the actual link. To compare entire landing pages, use <a href="@/guides/page-testing/">page runs and page routing</a> instead.</p>
+ <h2 id="server-side">How do I split traffic on the server?</h2>
+ <p>In Payload Admin, set the two variant weights to 50 and 50 for an even split. The proxy supplies a stable visitor ID. The renderer uses that ID and the experiment to select content before sending HTML. Calling a random number generator inside a React component would make a second decision on every render.</p>
+ <p>To test server-side delivery, disable JavaScript in a separate staging browser and inspect the first HTML response. The selected CTA should already be present. Reload with the same cookies and compare. Restore JavaScript for the visibility tracker and click events. An HTML response alone cannot confirm that someone saw the block.</p>
  <h2>3. Check the first request and the next navigation</h2>
  <ol><li>Publish the <a href="@/guides/block-testing/#reuse">same experiment on both pages</a>. Open the first page in a clean browser profile. Record the button label and follow a link to the other route. With the same visitor cookie and stable allocation, the label should match.</li>
  <li>Check that personalized responses carry <code>Cache-Control: private, no-store</code> through your CDN. Preserve Next.js variation headers. Purge stale public entries when activating the test. A second browser can legitimately receive the same variant.</li>
- <li>Opt in, scroll the placement into view and click. Check the exposure and conversion in Payload Admin. If assignment works but the report is empty, verify consent and visibility before debugging the traffic split.</li></ol>
+ <li>Opt in, scroll the placement into view and click. Check the exposure and conversion in Payload Admin. If assignment works but the report is empty, verify consent and visibility before debugging the traffic split. See the <a href="@/guides/troubleshooting/#assignment">assignment checklist</a>.</li></ol>
  <p>See the <a href="${source}packages/payload-block-experiments/src/next.ts">server helper</a> and <a href="${source}docs/integration.md#caching-public-pages">cache and revalidation checklist</a>.</p>`,
 }
 export const storage = {
