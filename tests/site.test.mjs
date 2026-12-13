@@ -227,3 +227,51 @@ test('Video pages use the intended cuts, captions and seekable transcripts', () 
     assert.equal(html.includes('Instrumental music'), key === 'tutorial')
   }
 })
+
+test('Licensing distinguishes software, editorial text and official video embeds', () => {
+  const rights = origin + 'licenses/'
+  const policy = pages.get(rights)
+  assert.ok(
+    policy.includes(
+      'payload-block-experiments-site/blob/main/CONTENT-LICENSE.md',
+    ),
+  )
+  assert.ok(policy.includes('payload-block-experiments-site/blob/main/LICENSE'))
+  assert.ok(
+    readFileSync('CONTENT-LICENSE.md', 'utf8').includes(
+      'https://creativecommons.org/licenses/by/4.0/',
+    ),
+  )
+  for (const [url, html] of pages) {
+    const footer = html.split('<footer>')[1]
+    const links = [...footer.matchAll(/href="([^"]+)"/g)].map(
+      (m) => new URL(m[1], url).href,
+    )
+    assert.ok(links.includes(rights), url)
+    const graph = JSON.parse(
+      html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1],
+    )['@graph']
+    for (const item of graph) {
+      if (item['@type'] === 'TechArticle') {
+        assert.equal(
+          item.license,
+          'https://creativecommons.org/licenses/by/4.0/',
+        )
+        assert.equal(item.usageInfo, rights + '#text')
+        assert.match(html, /Code under MIT/)
+      } else if (item['@type'] === 'VideoObject') {
+        assert.equal(item.usageInfo, rights + '#videos')
+        assert.equal(item.license, undefined)
+        assert.ok(policy.includes('src=&quot;' + item.contentUrl + '&quot;'))
+        assert.ok(policy.includes('href=&quot;' + url + '&quot;'))
+      } else if (
+        ['SoftwareSourceCode', 'SoftwareApplication'].includes(item['@type'])
+      ) {
+        assert.match(
+          item.license,
+          /payload-block-experiments\/blob\/v[\d.]+\/LICENSE$/,
+        )
+      }
+    }
+  }
+})

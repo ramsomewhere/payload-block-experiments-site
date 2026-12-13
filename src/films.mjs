@@ -112,7 +112,7 @@ export const films = editions.map((f) => {
       <h1>${f.headline}<span class="stop">.</span></h1><p class="lead">${f.intro}</p>
       <nav class="editions" aria-label="Choose a video">${nav}</nav>
       ${video(key, f.headline)}
-      <div class="film-meta"><span>English captions · ${chapters ? 'Instrumental music and clicks · No narration' : 'Silent'}</span><span><a href="@/assets/${key}.mp4" download>MP4</a> · <a href="@/assets/${key}.vtt" download>WebVTT</a></span></div>
+      <div class="film-meta"><span>English captions · ${chapters ? 'Instrumental music and clicks · No narration' : 'Silent'}</span><span><a href="@/licenses/#videos">Embed and reuse</a> · <a href="@/assets/${key}.mp4" download>MP4</a> · <a href="@/assets/${key}.vtt" download>WebVTT</a></span></div>
       <p class="film-note">${evidence}</p>
       ${chapterList}<div class="transcript"><h2>Transcript</h2>${transcript(key)}</div>
       <a class="solid" href="@/guides/ab-testing-tutorial/">Run your first test</a>
@@ -121,6 +121,7 @@ export const films = editions.map((f) => {
     extra: {
       '@type': 'VideoObject',
       name: f.headline,
+      usageInfo: origin + 'licenses/#videos',
       description,
       thumbnailUrl: origin + 'assets/' + key + '-poster.webp',
       contentUrl: origin + 'assets/' + key + '.mp4',

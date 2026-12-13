@@ -1,5 +1,8 @@
 import { readFileSync } from 'node:fs'
 export const repo = 'https://github.com/ramsomewhere/payload-block-experiments'
+export const siteRepo = repo + '-site'
+export const siteSource = siteRepo + '/blob/main/'
+export const textLicense = 'https://creativecommons.org/licenses/by/4.0/'
 export const registry =
   'https://www.npmjs.com/package/payload-block-experiments'
 export const version = '0.3.1'
@@ -58,7 +61,7 @@ export function video(key, label) {
 }
 const brand = `<a class="brand" href="@/"><img width="33" height="33" src="@/assets/mark.svg" alt="">${name}</a>`
 const nav = `<header class="mast"><div class="wrap bar">${brand}<nav id="navigation" aria-label="Main"><a href="@/#how-it-works">How it works</a><a href="@/guides/">Guides</a><a href="@/calculator/">Calculator</a><a href="@/#faq">FAQ</a></nav><div class="actions"><a class="github" href="${repo}" aria-label="GitHub repository">${icon('github')}<span>GitHub</span></a><a class="solid" href="@/install/">Get started</a><button class="menu" type="button" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false">${icon('menu')}${icon('close')}</button></div></div></header>`
-const foot = `<footer><div class="wrap"><div class="foot-top">${brand}<nav aria-label="Footer"><a href="@/install/">Installation</a><a href="@/guides/">Guides</a><a href="@/examples/">Examples</a><a href="@/compare/">Compare</a><a href="@/calculator/">Calculator</a><a href="${repo}/releases">Changelog</a><a href="${registry}">npm</a><a href="${repo}">GitHub</a></nav></div><div class="legal"><span>Independent open-source plugin for Payload CMS.</span><span>Maintained by <a href="https://github.com/ramsomewhere">ramsomewhere</a> · <a href="${source}LICENSE">MIT License</a></span></div></div></footer>`
+const foot = `<footer><div class="wrap"><div class="foot-top">${brand}<nav aria-label="Footer"><a href="@/install/">Installation</a><a href="@/guides/">Guides</a><a href="@/examples/">Examples</a><a href="@/compare/">Compare</a><a href="@/calculator/">Calculator</a><a href="${repo}/releases">Changelog</a><a href="${registry}">npm</a><a href="${repo}">GitHub</a></nav></div><div class="legal"><span>Independent open-source plugin for Payload CMS.</span><span>Maintained by <a href="https://github.com/ramsomewhere">ramsomewhere</a> · <a href="${source}LICENSE">Plugin license (MIT)</a> · <a href="@/licenses/">Site licenses and reuse</a></span></div></div></footer>`
 export function page(data) {
   const { path, title, description, body, label } = data,
     url = origin + path,
@@ -139,6 +142,8 @@ export function page(data) {
       about: { '@id': origin + '#plugin' },
       isAccessibleForFree: true,
       headline: label,
+      license: textLicense,
+      usageInfo: origin + 'licenses/#text',
       description,
       url,
       mainEntityOfPage: url,

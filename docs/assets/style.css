@@ -531,7 +531,7 @@ summary svg {
   color: #606369;
   transition: transform 0.2s;
 }
-details[open] svg {
+details[open] > summary svg {
   transform: rotate(45deg);
   color: var(--orange);
 }
@@ -1423,4 +1423,9 @@ th {
     object-fit: contain;
     object-position: center top;
   }
+}
+
+.embeds summary {
+  padding: 16px 0;
+  font-size: 1.08rem;
 }

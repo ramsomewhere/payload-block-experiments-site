@@ -28,6 +28,7 @@ Current guide version 0.3.1. Install with npm install payload-block-experiments.
 - [Developer tutorial](https://ramsomewhere.github.io/payload-block-experiments-site/demo/tutorial/): Set up Payload Block Experiments in a Next.js App Router example. Check assignment, consent and click tracking, then publish a variant across two pages.
 - [Original demo](https://ramsomewhere.github.io/payload-block-experiments-site/demo/original/): Compare two hiking tour links on desktop and mobile in the original Payload CMS demo. See the report from 40 simulated sessions and release a variant.
 - [Sample size calculator](https://ramsomewhere.github.io/payload-block-experiments-site/calculator/): Estimate visitors per variant and test duration with a two-sided sample size calculator. Set the baseline rate, minimum lift, traffic split, power and follow-up.
+- [Licenses and reuse](https://ramsomewhere.github.io/payload-block-experiments-site/licenses/): Reuse MIT code examples, credit a Payload Block Experiments guide under CC BY 4.0 or embed the official videos with a link to the source.
 
 ## Source and distribution
 

@@ -4,7 +4,15 @@ import { home } from './src/home.mjs'
 import { articles, article, guides } from './src/guides.mjs'
 import { calculator } from './src/calculator.mjs'
 import { films } from './src/films.mjs'
-const pages = [home, guides, ...articles.map(article), ...films, calculator]
+import { licenses } from './src/licenses.mjs'
+const pages = [
+  home,
+  guides,
+  ...articles.map(article),
+  ...films,
+  calculator,
+  licenses,
+]
 for (const data of pages) {
   mkdirSync('docs/' + data.path, { recursive: true })
   writeFileSync('docs/' + data.path + 'index.html', page(data))

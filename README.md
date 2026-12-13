@@ -36,6 +36,14 @@ Each article is readable from its HTML response. The build writes canonical URLs
 
 If the domain changes, update `origin` in `src/layout.mjs`, rebuild, and test canonical URLs and links. Verify the URL-prefix property in Google Search Console and submit its sitemap. Submit the same absolute sitemap URL in Bing Webmaster Tools. Keep the Google verification file in `docs/` unchanged. Track query impressions, clicks and index coverage there. The site does not collect visitor identities or report install intentions to a third party.
 
+## Licenses and reuse
+
+- **Code and examples** use the [MIT license](LICENSE), including the calculator and snippets in articles.
+- **Original documentation and article text** use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit ramsomewhere, link to the original and the license, and indicate changes.
+- **Original media and brand assets** have all rights reserved where applicable. You may share links and [embed the official videos](https://ramsomewhere.github.io/payload-block-experiments-site/licenses/#videos) with credit. Third-party materials keep their own terms.
+
+See [CONTENT-LICENSE.md](CONTENT-LICENSE.md) for the scope, attribution requirements and permissions for each type of material.
+
 ## Credits
 
 - Site source and the sample planner from [Payload Block Experiments v0.3.0](https://github.com/ramsomewhere/payload-block-experiments/blob/v0.3.0/packages/payload-block-experiments/src/advanced-math.ts) use the [MIT license](LICENSE).
