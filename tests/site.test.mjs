@@ -141,3 +141,57 @@ test('Social URLs, schema references and image dimensions agree with the HTML', 
     )
   }
 })
+
+test('Generated inventory, page entities and social cards match their canonical URLs', async () => {
+  const { readdirSync } = await import('node:fs')
+  const documents = readdirSync('docs', { recursive: true })
+    .filter(
+      (file) =>
+        file.endsWith('.html') &&
+        file !== '404.html' &&
+        file !== 'googleeacccd9412171c46.html',
+    )
+    .map(
+      (file) => origin + file.replaceAll('\\', '/').replace(/index\.html$/, ''),
+    )
+  assert.deepEqual(documents.sort(), [...urls].sort())
+  const bodies = new Set()
+  for (const [url, html] of pages) {
+    assert.ok(url.startsWith(origin) && url.endsWith('/'), url)
+    const ref = new URL(url)
+    assert.equal(ref.search + ref.hash, '')
+    assert.doesNotMatch(html, /name="keywords"|\bnofollow\b/i)
+    const content = html.match(/<main id="main">(.+?)<\/main>/s)[1]
+    assert.ok(!bodies.has(content), url)
+    bodies.add(content)
+    const graph = JSON.parse(
+      html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1],
+    )['@graph']
+    const entity = (type) => graph.find((item) => item['@type'] === type)
+    assert.equal(entity('WebSite').url, origin)
+    assert.equal(entity('WebPage').url, url)
+    if (url === origin) {
+      assert.equal(
+        entity('SoftwareSourceCode').version,
+        entity('SoftwareApplication').softwareVersion,
+      )
+    } else {
+      assert.equal(entity('BreadcrumbList').itemListElement.at(-1).item, url)
+    }
+    if (html.includes('<article class="doc">')) {
+      assert.equal(entity('TechArticle').mainEntityOfPage, url)
+      assert.equal(entity('TechArticle').author.name, 'ramsomewhere')
+    }
+    if (url === origin + 'demo/')
+      assert.equal(entity('VideoObject').contentUrl, origin + 'assets/demo.mp4')
+    for (const key of ['title', 'description', 'image']) {
+      const property = html.match(
+        new RegExp('property="og:' + key + '" content="([^"]+)"'),
+      )[1]
+      assert.ok(
+        html.includes('name="twitter:' + key + '" content="' + property + '"'),
+        url,
+      )
+    }
+  }
+})
