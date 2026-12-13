@@ -41,7 +41,7 @@ export function icon(key) {
 }
 export const code = (text, cli = false) =>
   `<div class="snippet${cli ? ' command' : ''}"><pre><code>${esc(text)}</code></pre><button type="button" class="copy" aria-label="Copy ${cli ? 'install command' : 'code'}" title="Copy to clipboard">${icon('copy')}${icon('check')}</button><span role="status" class="copied"></span></div>`
-export const watch = `<a data-watch class="watch" href="@/demo/">${icon('play')}Watch demo <span>1:24</span></a>`
+export const watch = `<a data-watch class="watch" href="@/demo/">${icon('play')}Watch demo <span>0:32</span></a>`
 const dimensions = {
   compare: [1440, 690],
   results: [1440, 690],
@@ -50,7 +50,12 @@ const dimensions = {
 }
 export const fig = (image, alt, caption) =>
   `<figure><a href="@/assets/${image}.webp"><img loading="lazy" width="${dimensions[image][0]}" height="${dimensions[image][1]}" src="@/assets/${image}.webp" alt="${esc(alt)}"></a><figcaption>${caption}</figcaption></figure>`
-export const video = `<video controls playsinline preload="none" poster="@/assets/demo-poster.webp" width="1920" height="1080" aria-label="Payload Block Experiments walkthrough"><source src="@/assets/demo.mp4" type='video/mp4; codecs="avc1.640028"'><source src="@/assets/demo.webm" type="video/webm"><track kind="captions" src="@/assets/demo.vtt" srclang="en" label="English"><a href="@/assets/demo.mp4">Download the demo</a></video>`
+export function video(key, label) {
+  const base = '@/assets/' + key
+  const fallback =
+    key === 'tutorial' ? '' : `<source src="${base}.webm" type="video/webm">`
+  return `<video id="player" controls playsinline preload="none" poster="${base}-poster.webp" width="1920" height="1080" aria-label="${esc(label)}"><source src="${base}.mp4" type="video/mp4">${fallback}<track kind="captions" src="${base}.vtt" srclang="en" label="English"><a href="${base}.mp4">Download the video</a></video>`
+}
 const brand = `<a class="brand" href="@/"><img width="33" height="33" src="@/assets/mark.svg" alt="">${name}</a>`
 const nav = `<header class="mast"><div class="wrap bar">${brand}<nav id="navigation" aria-label="Main"><a href="@/#how-it-works">How it works</a><a href="@/guides/">Guides</a><a href="@/calculator/">Calculator</a><a href="@/#faq">FAQ</a></nav><div class="actions"><a class="github" href="${repo}" aria-label="GitHub repository">${icon('github')}<span>GitHub</span></a><a class="solid" href="@/install/">Get started</a><button class="menu" type="button" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false">${icon('menu')}${icon('close')}</button></div></div></header>`
 const foot = `<footer><div class="wrap"><div class="foot-top">${brand}<nav aria-label="Footer"><a href="@/install/">Installation</a><a href="@/guides/">Guides</a><a href="@/examples/">Examples</a><a href="@/compare/">Compare</a><a href="@/calculator/">Calculator</a><a href="${repo}/releases">Changelog</a><a href="${registry}">npm</a><a href="${repo}">GitHub</a></nav></div><div class="legal"><span>Independent open-source plugin for Payload CMS.</span><span>Maintained by <a href="https://github.com/ramsomewhere">ramsomewhere</a> · <a href="${source}LICENSE">MIT License</a></span></div></div></footer>`
@@ -159,6 +164,6 @@ export function page(data) {
 <link href="@/assets/style.css" rel="stylesheet"><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replaceAll('<', '\\u003c')}</script>
 <script src="@/assets/site.js" defer></script>${path === 'calculator/' ? '<script type="module" src="@/assets/calculator.js"></script>' : ''}
 </head><body><a class="skip" href="#main">Skip to content</a>${nav}<main id="main">${body}</main>${foot}
-${!path ? `<dialog aria-label="Watch the demo"><div class="dialogHead"><strong>Payload Block Experiments</strong><button class="close" aria-label="Close demo">${icon('close')}</button></div>${video}<div class="dialogFoot"><span>Recorded in Payload Admin with simulated visitor traffic.</span><a href="@/demo/">Read transcript</a></div></dialog>` : ''}
+${!path ? `<dialog aria-label="Watch the demo"><div class="dialogHead"><strong>Payload Block Experiments</strong><button class="close" aria-label="Close demo">${icon('close')}</button></div>${video('short', 'One CTA test across two pages')}<div class="dialogFoot"><span>Two simulated visitors. English captions.</span><a href="@/demo/">All videos and transcripts</a></div></dialog>` : ''}
 </body></html>`.replaceAll('@/', '' + root)
 }

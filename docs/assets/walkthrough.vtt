@@ -1,0 +1,101 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Where does “Learn more” take you?
+
+2
+00:00:04.000 --> 00:00:08.000
+Try naming the destination. Keep everything
+else fixed.
+
+3
+00:00:08.000 --> 00:00:12.000
+These two browsers see different labels on
+the same URL.
+
+4
+00:00:12.000 --> 00:00:16.000
+In Payload, start with the saved CTA on West Cape.
+
+5
+00:00:16.000 --> 00:00:19.000
+Confirm, then open the draft experiment.
+
+6
+00:00:19.000 --> 00:00:24.000
+Choose Booking link click. The goal counts
+clicks on the dates link.
+
+7
+00:00:24.000 --> 00:00:29.000
+Leave A alone. Change the second CTA to “See
+tour dates”.
+
+8
+00:00:29.000 --> 00:00:31.500
+Save the draft.
+
+9
+00:00:31.500 --> 00:00:35.500
+Check both weights. Each visitor has a 50%
+chance of B.
+
+10
+00:00:35.500 --> 00:00:38.500
+Activate the experiment and confirm the page.
+
+11
+00:00:38.500 --> 00:00:41.500
+Publish West Cape to put the placement live.
+
+12
+00:00:41.500 --> 00:00:45.000
+On The route, add an A/B Experiment block.
+
+13
+00:00:45.000 --> 00:00:48.500
+Select the active West Cape experiment.
+
+14
+00:00:48.500 --> 00:00:51.500
+Publish the second page.
+
+15
+00:00:51.500 --> 00:00:55.500
+In a separate browser, allow analytics for this test.
+
+16
+00:00:55.500 --> 00:00:59.000
+This browser got B. Follow the route link.
+
+17
+00:00:59.000 --> 00:01:03.000
+Still B. Open the tour dates.
+
+18
+00:01:03.000 --> 00:01:06.000
+We measured a click. No booking took place.
+
+19
+00:01:06.000 --> 00:01:11.000
+Two synthetic visitors saw two placements
+each. One visitor clicked.
+
+20
+00:01:11.000 --> 00:01:16.000
+The interval for absolute lift includes
+zero. We need more data.
+
+21
+00:01:16.000 --> 00:01:20.500
+For this rehearsal, choose B and confirm both pages.
+
+22
+00:01:20.500 --> 00:01:23.500
+The experiment now serves B.
+
+23
+00:01:23.500 --> 00:01:27.500
+Reopen both pages in the former A browser.
+Both labels changed.

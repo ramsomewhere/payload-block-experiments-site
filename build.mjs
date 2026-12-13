@@ -1,9 +1,10 @@
 import { writeFileSync, mkdirSync } from 'node:fs'
 import { origin, page, repo, registry, name, version } from './src/layout.mjs'
 import { home } from './src/home.mjs'
-import { articles, article, demo, guides } from './src/guides.mjs'
+import { articles, article, guides } from './src/guides.mjs'
 import { calculator } from './src/calculator.mjs'
-const pages = [home, guides, ...articles.map(article), demo, calculator]
+import { films } from './src/films.mjs'
+const pages = [home, guides, ...articles.map(article), ...films, calculator]
 for (const data of pages) {
   mkdirSync('docs/' + data.path, { recursive: true })
   writeFileSync('docs/' + data.path + 'index.html', page(data))

@@ -182,8 +182,13 @@ test('Generated inventory, page entities and social cards match their canonical 
       assert.equal(entity('TechArticle').mainEntityOfPage, url)
       assert.equal(entity('TechArticle').author.name, 'ramsomewhere')
     }
-    if (url === origin + 'demo/')
-      assert.equal(entity('VideoObject').contentUrl, origin + 'assets/demo.mp4')
+    if (url.startsWith(origin + 'demo/')) {
+      const movie = entity('VideoObject')
+      const src = html.match(/<source src="([^"]+)" type="video\/mp4"/)[1]
+      const poster = html.match(/<video [^>]*poster="([^"]+)"/)[1]
+      assert.equal(movie.contentUrl, new URL(src, url).href)
+      assert.equal(movie.thumbnailUrl, new URL(poster, url).href)
+    }
     for (const key of ['title', 'description', 'image']) {
       const property = html.match(
         new RegExp('property="og:' + key + '" content="([^"]+)"'),
@@ -193,5 +198,32 @@ test('Generated inventory, page entities and social cards match their canonical 
         url,
       )
     }
+  }
+})
+
+test('Video pages use the intended cuts, captions and seekable transcripts', () => {
+  const home = pages.get(origin)
+  assert.match(home, /Watch demo <span>0:32/)
+  assert.match(home, /assets\/short\.mp4/)
+  for (const [route, key, duration, count] of [
+    ['demo/', 'short', 'PT32S', 11],
+    ['demo/walkthrough/', 'walkthrough', 'PT1M27.5S', 23],
+    ['demo/tutorial/', 'tutorial', 'PT7M8S', 60],
+    ['demo/original/', 'demo', 'PT1M24.4S', 14],
+  ]) {
+    const html = pages.get(origin + route)
+    assert.ok(html.includes('assets/' + key + '.mp4'))
+    assert.ok(html.includes('assets/' + key + '.vtt'))
+    assert.ok(html.includes('"duration":"' + duration + '"'))
+    assert.equal(
+      text('assets/' + key + '.vtt').split(' --> ').length - 1,
+      count,
+    )
+    assert.equal(
+      html.match(/data-seek="/g).length,
+      count + (key === 'tutorial' ? 8 : 0),
+    )
+    assert.ok(!html.includes('data-seek="NaN"'))
+    assert.equal(html.includes('Instrumental music'), key === 'tutorial')
   }
 })

@@ -92,3 +92,15 @@ for (const b of all('[data-pm]')) {
     )
   }
 }
+
+for (const cue of all('[data-seek]')) {
+  cue.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    const player = $('#player')
+    player.currentTime = Number(cue.dataset.seek)
+    player.scrollIntoView({ block: 'center' })
+    player.focus({ preventScroll: true })
+    player.play().catch(() => {})
+  })
+}

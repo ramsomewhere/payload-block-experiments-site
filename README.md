@@ -2,7 +2,7 @@
 
 [Install the plugin](https://ramsomewhere.github.io/payload-block-experiments-site/install/) · [Guides](https://ramsomewhere.github.io/payload-block-experiments-site/guides/) · [Sample size calculator](https://ramsomewhere.github.io/payload-block-experiments-site/calculator/) · [Source plugin](https://github.com/ramsomewhere/payload-block-experiments) · [npm](https://www.npmjs.com/package/payload-block-experiments)
 
-[Payload Block Experiments](https://ramsomewhere.github.io/payload-block-experiments-site/) is a self-hosted A/B testing plugin for Payload CMS and Next.js. This repository contains its English documentation, interactive calculator and [captioned demo](https://ramsomewhere.github.io/payload-block-experiments-site/demo/).
+[Payload Block Experiments](https://ramsomewhere.github.io/payload-block-experiments-site/) is a self-hosted A/B testing plugin for Payload CMS and Next.js. This repository contains its English documentation, interactive calculator and [captioned videos](https://ramsomewhere.github.io/payload-block-experiments-site/demo/).
 
 - [Run the full Payload CMS A/B testing tutorial](https://ramsomewhere.github.io/payload-block-experiments-site/guides/ab-testing-tutorial/)
 - [Try the examples](https://ramsomewhere.github.io/payload-block-experiments-site/examples/)
@@ -39,6 +39,7 @@ If the domain changes, update `origin` in `src/layout.mjs`, rebuild, and test ca
 ## Credits
 
 - Site source and the sample planner from [Payload Block Experiments v0.3.0](https://github.com/ramsomewhere/payload-block-experiments/blob/v0.3.0/packages/payload-block-experiments/src/advanced-math.ts) use the [MIT license](LICENSE).
-- The real plugin walkthrough uses simulated visitor sessions. The demo project's mountain photograph comes from [Unsplash](https://images.unsplash.com/photo-1464822759023-fed622ff2c3b). The A/B keycap illustration was generated for this site.
+- The [32-second demo](https://ramsomewhere.github.io/payload-block-experiments-site/demo/) and [walkthrough](https://ramsomewhere.github.io/payload-block-experiments-site/demo/walkthrough/) are silent. The [developer tutorial](https://ramsomewhere.github.io/payload-block-experiments-site/demo/tutorial/) uses original instrumental music and interface sounds. All three show the fictional Tidelark site with synthetic sessions.
+- The [original hiking demo](https://ramsomewhere.github.io/payload-block-experiments-site/demo/original/) uses simulated visitor sessions. The demo project's mountain photograph comes from [Unsplash](https://images.unsplash.com/photo-1464822759023-fed622ff2c3b). The A/B keycap illustration was generated for this site.
 - Geist and IBM Plex Mono are self-hosted under their respective SIL Open Font Licenses in [docs/assets](docs/assets).
 - [Simple Icons](https://simpleicons.org/) supplies technology marks under [CC0](src/icons/LICENSE.md). Trademarks remain with their owners. This independent project is not endorsed by Payload or the companies represented.

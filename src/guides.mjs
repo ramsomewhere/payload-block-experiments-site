@@ -5,13 +5,11 @@ import {
   release,
   version,
   fig,
-  video,
   repo,
   registry,
   origin,
   esc,
 } from './layout.mjs'
-import { readFileSync } from 'node:fs'
 import { router, storage, analytics } from './integrations.mjs'
 import {
   tutorial,
@@ -63,7 +61,7 @@ const blocks = {
  ${fig('compare', 'Two hiking calls to action compared in the Payload desktop preview', 'The same landing page with two booking links. Frame from the recorded demo.')}
  <h2 id="reuse">Reuse the experiment on another page</h2><p>Open the itinerary page, add an <strong>A/B Experiment</strong> block and select the experiment you just activated. Publish the page. The visitor ID and experiment determine the assignment, so the same browser sees the same choice in both places. New browser profiles can receive either version.</p>
  <p>Test it in a private browser. Allow analytics, view one placement, follow the link and open the other page. Check that the labels agree. A consenting visitor who sees both placements can produce two exposures and still count as one visitor.</p>
- <h2>Read the report and release a winner</h2><p>Open <strong>Experiment results</strong> and refresh. Check the units on each rate before comparing. In the <a href="@/demo/">recorded example</a>, 40 simulated visitors produced 41 visible exposures. Those values demonstrate how counting works.</p>
+ <h2>Read the report and release a winner</h2><p>Open <strong>Experiment results</strong> and refresh. Check the units on each rate before comparing. In the <a href="@/demo/original/">recorded example</a>, 40 simulated visitors produced 41 visible exposures. Those values demonstrate how counting works.</p>
  ${fig('results', 'Forty simulated visitors, 41 visible exposures and 15 conversions in the example', 'Demo traffic from automated browser sessions. These numbers do not establish a winner.')}
  <p>Review <a href="@/guides/statistics/">the evidence</a> and the linked pages. Choose <strong>Finish and choose winner</strong> to serve the winning variant on each linked page at the next request. Converting it to a regular block detaches only that placement. See the <a href="${source}EDITOR-GUIDE.md">editor guide</a> for release history and rollback.</p>`,
 }
@@ -183,38 +181,4 @@ export function article(a) {
     body: `<div class="wrap reading">${crumb(a.path === 'install/' ? 'Installation' : a.label, a.path.startsWith('guides/'))}<div class="article-grid"><article class="doc"><h1>${a.label}<span class="stop">${a.label.endsWith('?') ? '' : '.'}</span></h1><p class="lead">${a.intro}</p>${a.content}
  <div class="article-end"><p>Payload Block Experiments <a href="${release}">v${version}</a> · <a href="${repo}/issues">Report an issue</a></p><a class="solid" href="${a === setup ? '@/guides/block-testing/' : '@/install/'}">${a === setup ? 'Run your first test' : 'Install the plugin'}</a></div></article><aside><strong>Guides</strong><nav aria-label="Other guides">${links.replace('href="@/' + a.path + '"', 'aria-current="page" href="@/' + a.path + '"')}</nav><a href="@/calculator/">Sample size calculator</a><a href="@/demo/">Watch the demo</a></aside></div></div>`,
   }
-}
-const transcript = readFileSync('docs/assets/demo.vtt', 'utf8')
-  .trim()
-  .split(/\n\s*\n/)
-  .slice(1)
-  .map((entry) => {
-    const [id, range, ...words] = entry.split('\n')
-    return (
-      '<p><time>' +
-      range.slice(3, 8) +
-      '</time><span>' +
-      esc(words.join(' ')) +
-      '</span></p>'
-    )
-  })
-  .join('')
-export const demo = {
-  path: 'demo/',
-  label: 'Product demo',
-  title: 'Payload Block Experiments Demo | From Block to Winner',
-  description:
-    'Watch an 84-second Payload CMS A/B testing walkthrough. Compare two booking links, reuse a block, examine demo traffic and release a winner across pages.',
-  body: `<div class="wrap indexpage">${crumb('Demo')}<h1>See a block test in action<span class="stop">.</span></h1><p class="lead">Watch a real Payload Admin session. Forty automated browser sessions generated the example results.</p>${video}<div class="transcript"><h2>Transcript</h2>${transcript}</div><a class="solid" href="@/install/">Install the plugin</a></div>`,
-  extra: {
-    '@type': 'VideoObject',
-    name: 'Payload Block Experiments demo',
-    description:
-      'Run a booking link experiment in Payload, compare variants and release a winner.',
-    thumbnailUrl: origin + 'assets/demo-poster.webp',
-    contentUrl: origin + 'assets/demo.mp4',
-    duration: 'PT1M24S',
-    uploadDate: '2026-12-10',
-    inLanguage: 'en',
-  },
 }
