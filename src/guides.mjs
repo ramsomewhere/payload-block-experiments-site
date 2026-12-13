@@ -12,6 +12,7 @@ import {
   esc,
 } from './layout.mjs'
 import { readFileSync } from 'node:fs'
+import { router, storage, analytics } from './integrations.mjs'
 const setup = {
   path: 'install/',
   label: 'Install Payload Block Experiments',
@@ -21,18 +22,18 @@ const setup = {
   intro:
     'Add A/B testing to an existing Payload CMS project. Start in the app root with a clean working tree so you can review the changes.',
   content: `${code(install + '\nnpx payload-block-experiments init\nnpx payload-block-experiments doctor')}
- <p>Use Node.js 22+, React 19, TypeScript and a draft-enabled collection. The <a href="${registry}">npm package</a> supports Payload 3 from 3.94.2 and Next.js 15 from 15.4.11 or 16 from 16.4.6 within their respective major versions. Use the App Router and your existing database adapter.</p>
+ <p>Use a Node.js release supported by both your Payload version and the plugin (22 or newer), React 19, TypeScript and a draft-enabled collection. The <a href="${registry}">npm package</a> supports Payload 3 from 3.94.2 and Next.js 15 from 15.4.11 or 16 from 16.4.6 within their respective major versions. Use the App Router and your existing database adapter.</p>
  <h2>What does the installer change?</h2>
  <p>Run <code>npx payload-block-experiments init --dry-run</code> to inspect the plan. The interactive installer asks before writing. It registers the plugin, creates <code>experiments.ts</code> alongside your Payload config and uses the local Payload CLI to regenerate types and the admin import map.</p>
  <p>On the official Website template, the installer connects your block renderer and marks CMS links with the <strong>Link clicked</strong> goal. Home and slug routes become dynamic. If you already use Next.js middleware or a proxy, compose <code>withBlockVisitor</code> with the existing response. Keep auth and redirects in place. Never cache personalized pages across visitors.</p>
- <h2>Prepare your database</h2>
+ <h2>Prepare your database</h2><p>Check the <a href="@/guides/self-hosted/">self-hosting checklist</a> for adapter selection, database locks and a local tracking test.</p>
  <h3>PostgreSQL</h3><p>Generate a migration for your own schema and inspect the SQL before applying it in staging. The installer leaves migrations to you.</p>
  ${code('npx payload migrate:create add_block_experiments')}
  <p>After review and a backup, apply the migration with <code>npx payload migrate</code>. Avoid copying SQL from the demo app.</p>
  <h3>MongoDB</h3><p>Use a replica set with transactions enabled. Set the replica set name in the connection string or adapter settings and verify the unique indexes. A standalone server cannot guarantee atomic updates.</p>
  <h2>Using a custom layout?</h2><p>Pass the collection slug and the full path to its blocks field. This example targets a named group called <code>content</code> inside <code>articles</code>.</p>
  ${code('npx payload-block-experiments init --manual --pages articles --layout content.sections')}
- <p>Connect your Server Component to <code>renderPayloadBlocks</code> and supply your existing renderer. Review the <a href="${source}docs/integration.md#custom-layouts-and-renderers">custom layout example</a> for draft previews and request headers.</p>
+ <p>Connect your Server Component to <code>renderPayloadBlocks</code> and supply your existing renderer. Follow the <a href="@/guides/nextjs-app-router/">Next.js App Router example</a>. Review the <a href="${source}docs/integration.md#custom-layouts-and-renderers">custom layout example</a> for draft previews and request headers.</p>
  <h2>Verify before you launch</h2><ol>
  <li>Review admin access in <code>experiments.ts</code>. Restrict mixed roles and tenant access before production.</li>
  <li>Connect your consent manager. By default, observations require a readable <code>ab-consent=yes</code> cookie on <code>/</code>. Dispatch <code>window.dispatchEvent(new Event('ab-consent-change'))</code> on opt-in. Clear the cookie on withdrawal. The separate visitor cookie can be set earlier, so review when the proxy may run.</li>
@@ -47,7 +48,7 @@ const blocks = {
     'Split test one call to action across multiple Next.js pages. Preview variants, keep assignments consistent and release the winning block from Payload Admin.',
   intro:
     'One experiment can power several placements. Here is how to compare two booking links on a landing page and an itinerary page without duplicating the test.',
-  content: `<h2>Choose one question</h2><p>Will “Find my next hike” get more visitors to open the booking page than “Explore our tours”? Keep the destination, layout and audience unchanged. Choose a click goal if the next step is what you care about. For completed bookings, use a <a href="@/guides/conversions/">server-confirmed goal</a> instead.</p>
+  content: `<h2>How do I A/B test a CTA button?</h2><p>Will “Find my next hike” get more visitors to open the booking page than “Explore our tours”? Keep the destination, layout and audience unchanged. Choose a click goal if the next step is what you care about. For completed bookings, use a <a href="@/guides/conversions/">server-confirmed goal</a> instead.</p>
  <h2>Create the test in a draft</h2><ol><li>After <a href="@/install/">installation</a>, open the page and save any edits. Expand the booking block and select <strong>Create experiment from this block</strong>.</li>
  <li>Keep A as the control. Edit B using the same Payload fields you use for everyday content. Choose the registered link goal and start with a 50/50 split.</li>
  <li>Save, compare the two versions on desktop and mobile, then activate the test and publish the page draft. An authenticated preview stays out of the report.</li></ol>
@@ -69,6 +70,8 @@ const pages = {
   content: `<h2>Enable native page variants</h2><p>Page testing is optional. After the <a href="@/install/">base setup</a>, register page authoring, persisted page runs and block testing in that order. This configuration excerpt assumes your existing options include permissions, goals, identity, consent and the database lock.</p>
  ${code("import { blockExperiments, pageExperiments, pageExperimentRuns } from 'payload-block-experiments'\n\nconst plugins = [\n  pageExperiments(options),\n  pageExperimentRuns(options),\n  blockExperiments(options),\n]")}
  <p>Regenerate types and the import map, then review the database migration. Connect published page routing, canonical URLs, visitor assignment and cache invalidation. The <a href="${source}middleware.ts">example middleware</a> and <a href="${source}example/site-page.tsx">server renderer</a> show how the demo passes the active run into the page and records visible exposures.</p>
+ <h2>How do I split test a Next.js landing page?</h2><p>For example, compare a tour page with the itinerary first against one with the booking form first. Keep the campaign URL and the confirmed booking goal the same. Serve the selected layout at the original URL and use it as the canonical for both versions. Check the rendered HTML, page metadata and social previews on both paths through your <a href="@/guides/nextjs-app-router/">App Router setup</a>.</p>
+ <p>Keep personalized responses private. After activating, pausing or finishing a run, invalidate the original route and purge stale public cache entries. Verify that a new browser sees the released layout after the run ends.</p>
  <h2>Start from the original page</h2><p>Create a variant, edit it with native fields and publish it. Choose the traffic allocation, a goal and an attribution window from 1 to 90 days. Review both pages first. A run freezes the allocation and locks enrolled pages against edits until it finishes.</p>
  ${fig('page-runs', 'Page experiment results and traffic controls in Payload Admin', 'A demo run with a 50/50 allocation. One visitor is too little data to choose a winner.')}
  <h2>Schedule the start and end</h2><p>Set <code>scheduling: true</code> on both <code>blockExperiments</code> and <code>pageExperimentRuns</code>. Migrate the private schedule collection. Call <code>runExperimentSchedules(payload)</code> from a trusted job every minute. The worker checks permissions and reviewed versions again.</p>
@@ -77,10 +80,10 @@ const pages = {
 }
 const goals = {
   path: 'guides/conversions/',
-  label: 'Track clicks and confirmed conversions',
-  title: 'A/B Test Conversions in Payload CMS with GA4 and PostHog',
+  label: 'How to track conversions in Payload CMS',
+  title: 'Payload CMS Conversion Tracking | Clicks and Business Goals',
   description:
-    'Measure link clicks and trusted server-side conversions for Payload experiments. Forward accepted events to GA4 or PostHog through a background worker.',
+    'Track CTA clicks and server-confirmed bookings in Payload CMS. Choose a goal, record a business event and check conversion attribution for block and page tests.',
   intro:
     'A click answers “Did someone follow the link?” A confirmed conversion answers “Did the booking go through?” Choose the event that matches your decision before you start.',
   content: `<h2>Measure a click</h2><p>Register the goal in your plugin options. On a custom site, give the actual button or link the same key. The Website installer already wires a goal called <code>link-click</code> to CMS links.</p>
@@ -91,7 +94,7 @@ const goals = {
  <p>This example applies to <a href="@/guides/page-testing/">full-page runs</a>. Use <code>recordBusinessGoal</code> for blocks. Resolve the tenant from trusted state for scoped experiments. Reuse the original ID and timestamp on retries. Avoid sending email addresses or raw customer data.</p>
  <p>A page conversion needs consent, the same visitor and goal, an active run, and an eligible exposure inside its attribution window. It counts once per visitor per run. Paused and finished runs stop accepting conversions. See the <a href="${source}example/demo-requests.ts">working Payload collection hook</a>.</p>
  <h2>Can I use GA4 or PostHog?</h2><p>Yes. The plugin stores results locally. To forward events, set <code>options.analytics</code> to <code>ga4Analytics</code> or <code>postHogAnalytics</code>. Use <code>combineAnalytics</code> for both and run <code>flushAnalytics</code> on a schedule. Keep provider secrets on the server.</p>
- <p>Test the events <code>experiment_exposure</code> and <code>experiment_conversion</code> in a staging property. Delivery can retry after an interruption. Use persistent receipts and stable event IDs to reduce duplicates. Follow the <a href="${source}docs/integration.md#ga4-and-posthog">adapter configuration guide</a> for regions, identities and delivery limits.</p>`,
+ <p>Test the events <code>experiment_exposure</code> and <code>experiment_conversion</code> in a staging property. Delivery can retry after an interruption. Use persistent receipts and stable event IDs to reduce duplicates. Follow the <a href="@/guides/analytics/">GA4 and PostHog setup guide</a> for regions, identities and delivery limits.</p>`,
 }
 const stats = {
   path: 'guides/statistics/',
@@ -117,13 +120,26 @@ const compare = {
     'Compare reusable block experiments, full-page tests and application feature flags in Next.js. Choose a setup based on editorial control, traffic and conversion goals.',
   intro:
     'Start with the smallest change that answers your question. The right unit determines who edits the variants, where they appear and how you release the result.',
-  content: `<h2>Compare the three approaches</h2><div class="table-wrap" role="region" aria-label="Comparison of testing approaches" tabindex="0"><table><thead><tr><th>Change</th><th>Best fit</th><th>Release path</th></tr></thead><tbody><tr><td>One CTA used across a site</td><td>Reusable block</td><td>Apply one winner to linked pages</td></tr><tr><td>A new landing page layout</td><td>Full-page run</td><td>Choose a published page</td></tr><tr><td>A different checkout algorithm</td><td>Application feature flag</td><td>Manage the rollout in application code or a flag service</td></tr></tbody></table></div>
+  content: `<h2>Which A/B testing plugin fits my Payload CMS site?</h2>
+ <p>Check how your team publishes changes. If one CTA appears on several pages, try changing it once, previewing both versions and releasing the result to every placement. If all your traffic goes to a single landing page, test a complete layout instead.</p>
+ <p>For a self-hosted project, check <a href="@/guides/self-hosted/">database requirements</a> and where conversions are recorded. For a headless CMS with a separate frontend, plan who owns visitor assignment and how the frontend passes consent. The <a href="@/guides/nextjs-app-router/">Next.js example</a> shows the boundary between the CMS and React.</p>
+ <h2>Compare the three approaches</h2><div class="table-wrap" role="region" aria-label="Comparison of testing approaches" tabindex="0"><table><thead><tr><th>Change</th><th>Best fit</th><th>Release path</th></tr></thead><tbody><tr><td>One CTA used across a site</td><td>Reusable block</td><td>Apply one winner to linked pages</td></tr><tr><td>A new landing page layout</td><td>Full-page run</td><td>Choose a published page</td></tr><tr><td>A different checkout algorithm</td><td>Application feature flag</td><td>Manage the rollout in application code or a flag service</td></tr></tbody></table></div>
  <h2>When does a reusable block work best?</h2><p>Imagine promoting one course on the homepage and three article pages. You want one consistent headline for each visitor. A <a href="@/guides/block-testing/">shared experiment</a> keeps all four placements together. Separate tests would answer four separate questions and could show different headlines to the same person.</p>
  <h2>When should I test the whole page?</h2><p>Use a <a href="@/guides/page-testing/">page run</a> when the order of sections, hero and call to action all change. You learn which complete layout performs better. You cannot attribute the result to one headline in isolation.</p>
  <h2>When would I use another tool?</h2><p>For pricing logic, backend behavior or gradual infrastructure rollouts, use an application flag system. Payload Block Experiments focuses on content an editor can review and publish. If your team already has flag infrastructure, decide which system owns assignment before combining them.</p>
  <p>For content experiments, choose a <a href="@/guides/conversions/">conversion goal</a> and check <a href="@/calculator/">how much traffic you need</a> before splitting visitors.</p>`,
 }
-export const articles = [setup, blocks, pages, goals, stats, compare]
+export const articles = [
+  setup,
+  blocks,
+  pages,
+  router,
+  storage,
+  goals,
+  analytics,
+  stats,
+  compare,
+]
 export const crumb = (label, sub = false) =>
   `<nav class="crumb" aria-label="Breadcrumb"><a href="@/">Home</a> / ${sub ? '<a href="@/guides/">Guides</a> / ' : ''}<span>${label}</span></nav>`
 export const links = articles
@@ -132,6 +148,15 @@ export const links = articles
 export const guides = {
   path: 'guides/',
   label: 'Guides',
+  extra: {
+    '@type': 'ItemList',
+    itemListElement: articles.map(({ path, label }, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: label,
+      url: origin + path,
+    })),
+  },
   title: 'Payload CMS A/B Testing Guides | Payload Block Experiments',
   description:
     'Practical tutorials on using Payload Block Experiments with Next.js. Install the plugin, test a reusable block, compare pages and measure conversions.',

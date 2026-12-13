@@ -3,7 +3,6 @@ import {
   release,
   version,
   registry,
-  source,
   install,
   code,
   watch,
@@ -61,13 +60,13 @@ export const faq = [
   [
     'Is the plugin free and self-hosted?',
     'Yes. Payload Block Experiments uses the MIT license. You run the plugin in your Next.js app and store experiment data in PostgreSQL or a MongoDB replica set. No separate analytics subscription is required.',
-    source + 'LICENSE',
-    'Read the license',
+    'guides/self-hosted/',
+    'Compare database requirements',
   ],
   [
     'How does a visitor keep the same variant?',
     'The middleware assigns a pseudonymous visitor ID. The same ID and experiment produce a consistent choice across linked blocks. Clearing cookies or switching browsers can create a new assignment.',
-    'guides/block-testing/',
+    'guides/nextjs-app-router/',
     'See how assignment works',
   ],
   [
@@ -85,7 +84,7 @@ export const faq = [
 ]
 export const hero = `<section class="wrap hero">
  <div class="hero-text"><h1>A/B testing for<br>Payload CMS<span class="stop">.</span></h1>
- <p>Test blocks and full pages in Next.js. Edit variants, track conversions, and roll out winners directly in Payload Admin.</p>
+ <p>Test one block across multiple pages or compare entire Next.js layouts. Track conversions and release the winner in Payload Admin.</p>
  <div class="install-line">${code(install, true)}</div>
  <div class="subactions">${watch}<i></i><a href="@/install/">${icon('book')}Setup guide</a></div></div>
  <div class="visual" aria-hidden="true"><span></span><span></span><span></span><span></span><img width="1402" height="1122" fetchpriority="high" alt="" src="@/assets/keys.webp"></div>
@@ -94,7 +93,7 @@ export const hero = `<section class="wrap hero">
 export const home = {
   path: '',
   label: name,
-  title: 'A/B Testing for Payload CMS & Next.js | Payload Block Experiments',
+  title: 'Payload CMS A/B Testing Plugin | Payload Block Experiments',
   description:
     'Install the open-source A/B testing plugin for Payload CMS. Test reusable blocks and full pages in Next.js and track conversions with PostgreSQL or MongoDB.',
   body:
@@ -108,7 +107,7 @@ export const home = {
  <div class="managers"><div class="switch">${['npm', 'pnpm', 'yarn'].map((n, i) => `<button data-pm="${n}" aria-pressed="${i === 0}">${n}</button>`).join('')}</div>
  ${code(install + '\nnpx payload-block-experiments init\nnpx payload-block-experiments doctor')}
  <div class="versions"><a href="${release}">v${version}</a> · Node.js 22+ · Payload 3 · React 19</div></div></div></section>
-<section class="wrap section duo questions" id="faq"><div><h2>Common questions<span class="stop">.</span></h2><p>Payload Block Experiments is an open-source A/B testing plugin for Payload CMS and Next.js.</p><a href="@/guides/" class="textlink">Browse all guides</a></div>
+<section class="wrap section duo questions" id="faq"><div><h2>Common questions<span class="stop">.</span></h2><p>Payload Block Experiments is an open-source A/B testing plugin for Payload CMS and Next.js. <a href="@/guides/choosing-a-test/">Compare block tests, page tests and feature flags</a>.</p><a href="@/guides/" class="textlink">Browse all guides</a></div>
  <div class="steps">${faq.map(([q, a, url, l]) => `<details><summary>${q}${icon('plus')}</summary><p>${a}</p><a class="textlink" href="${url.startsWith('https:') ? url : '@/' + url}">${l}</a></details>`).join('')}</div></section>`,
   extra: {
     '@type': 'FAQPage',

@@ -1,8 +1,12 @@
-# Payload Block Experiments website
+# Payload CMS A/B testing guides and sample size calculator
 
 [Install the plugin](https://ramsomewhere.github.io/payload-block-experiments-site/install/) · [Guides](https://ramsomewhere.github.io/payload-block-experiments-site/guides/) · [Sample size calculator](https://ramsomewhere.github.io/payload-block-experiments-site/calculator/) · [Source plugin](https://github.com/ramsomewhere/payload-block-experiments) · [npm](https://www.npmjs.com/package/payload-block-experiments)
 
-This repository hosts the independent English website for Payload Block Experiments. The plugin tests reusable blocks and complete pages in Payload CMS and Next.js.
+[Payload Block Experiments](https://ramsomewhere.github.io/payload-block-experiments-site/) is a self-hosted A/B testing plugin for Payload CMS and Next.js. This repository contains its English documentation, interactive calculator and [captioned demo](https://ramsomewhere.github.io/payload-block-experiments-site/demo/).
+
+- [Render a variant in the Next.js App Router](https://ramsomewhere.github.io/payload-block-experiments-site/guides/nextjs-app-router/)
+- [Use PostgreSQL or a MongoDB replica set](https://ramsomewhere.github.io/payload-block-experiments-site/guides/self-hosted/)
+- [Send consented events to GA4 or PostHog](https://ramsomewhere.github.io/payload-block-experiments-site/guides/analytics/)
 
 ## Run locally
 
@@ -26,7 +30,7 @@ For a plugin update, verify the installation commands and peer versions, update 
 
 Each article is readable from its HTML response. The build writes canonical URLs, social cards, JSON-LD, [sitemap.xml](https://ramsomewhere.github.io/payload-block-experiments-site/sitemap.xml) and a short [guide index](https://ramsomewhere.github.io/payload-block-experiments-site/llms.txt). On a GitHub Pages subpath only the domain-level robots file can control crawler access. The project copy is available for deployment at a dedicated domain root.
 
-If the domain changes, update `origin` in `src/layout.mjs`, rebuild, and test canonical URLs and links. Verify the URL-prefix property in Google Search Console and submit its sitemap. Track query impressions, clicks and index coverage there. The site does not collect visitor identities or report install intentions to a third party.
+If the domain changes, update `origin` in `src/layout.mjs`, rebuild, and test canonical URLs and links. Verify the URL-prefix property in Google Search Console and submit its sitemap. Submit the same absolute sitemap URL in Bing Webmaster Tools. Keep the Google verification file in `docs/` unchanged. Track query impressions, clicks and index coverage there. The site does not collect visitor identities or report install intentions to a third party.
 
 ## Credits
 

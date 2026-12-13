@@ -87,3 +87,57 @@ test('Calculator agrees with the plugin reference examples and rejects impossibl
   ])
     assert.throws(() => samplePlan({ ...input, ...change }), RangeError)
 })
+
+test('Search Console verification and discovery files stay in sync', () => {
+  const file = 'googleeacccd9412171c46.html'
+  assert.equal(text(file).trim(), 'google-site-verification: ' + file)
+  assert.ok(text('robots.txt').includes('Sitemap: ' + origin + 'sitemap.xml'))
+  assert.match(text('404.html'), /name="robots" content="noindex"/)
+  assert.equal(new Set(urls).size, urls.length)
+  for (const path of [
+    'guides/nextjs-app-router/',
+    'guides/self-hosted/',
+    'guides/analytics/',
+  ])
+    assert.ok(pages.has(origin + path), path)
+  const seen = new Set([origin])
+  for (const url of seen) {
+    for (const [, link] of pages
+      .get(url)
+      .matchAll(/<a\s[^>]*href="([^"]+)"/g)) {
+      const target = new URL(link, url)
+      target.hash = ''
+      if (pages.has(target.href)) seen.add(target.href)
+    }
+  }
+  assert.deepEqual(
+    seen,
+    new Set(urls),
+    'All sitemap pages need a path from the homepage',
+  )
+})
+
+test('Social URLs, schema references and image dimensions agree with the HTML', () => {
+  for (const [url, html] of pages) {
+    assert.ok(html.includes('property="og:url" content="' + url + '"'), url)
+    for (const [img] of html.matchAll(/<img\b[^>]+>/g)) {
+      assert.match(img, /\balt="/)
+      assert.match(img, /\bwidth="\d+"/)
+      assert.match(img, /\bheight="\d+"/)
+    }
+    const graph = JSON.parse(
+      html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1],
+    )['@graph']
+    const page = graph.find(
+      (node) => node.url === url && node['@type'] === 'WebPage',
+    )
+    const ids = new Set(graph.map((node) => node['@id']))
+    assert.ok(ids.has(page.mainEntity['@id']), url)
+    assert.ok(ids.has(page.about['@id']), url)
+    if (url !== origin) assert.ok(ids.has(page.breadcrumb['@id']), url)
+    assert.equal(
+      graph.find((node) => node['@type'] === 'SoftwareSourceCode').author.name,
+      'ramsomewhere',
+    )
+  }
+})

@@ -32,7 +32,7 @@ export const calculator = {
 <section class="estimate" aria-live="polite" aria-atomic="true"><div id="calc-result"><h2>Estimated sample size</h2><strong id="total">7,682</strong> visitors
 <div class="split"><span></span></div><div class="counts"><span id="a-count">A · 3,841</span><span id="b-count">B · 3,841</span></div>
 <h2>Total duration</h2><strong id="days">15 days</strong><p id="explain">8 days to enroll + 7 days of follow-up.</p><p id="sparse" hidden>Very few expected outcomes. Treat this approximation cautiously.</p></div><p id="calc-error" hidden></p></section></div>
-<div class="doc math"><h2>How is sample size calculated?</h2>
+<div class="doc math"><h2>How do I calculate A/B test sample size?</h2>
 <p>This tool uses the same two-sided normal approximation as the plugin’s fixed-horizon planner. For example, detecting a change from 10% to 12% with 80% power, a 5% false positive rate and equal traffic requires about 3,841 visitors per group. At 1,000 new visitors a day, allow eight days to enroll and another seven for outcomes.</p>
 <p>The estimate assumes a steady arrival rate and independent binary outcomes. Plan the minimum detectable effect before launch. Repeated checks, several variants or rare events may need a different design. The estimated date is not a rule for declaring a winner.</p>
 <p><a href="${source}docs/advanced-statistics.md#plan-sample-size-and-duration">Review the formula</a> or <a href="@/guides/statistics/">learn how to read sequential evidence</a>.</p><a href="@/install/" class="solid">Use this in Payload</a></div></div>`,

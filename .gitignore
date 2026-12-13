@@ -3,3 +3,13 @@ node_modules/
 .impeccable/
 .qa/
 .openai/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
